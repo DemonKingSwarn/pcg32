@@ -21,7 +21,7 @@ pcg32_fast :: () -> u32 {
 	x := mcg_state;
 	count := cast(u32)(x >> 61);
 
-	mcg_state = x * pcg_fast_multiplier;
+	mcg_state = x * multiplier;
 	x ^= x >> 22;
 	return cast,trunc(u32)(x >> (22 + count));
 }
@@ -29,7 +29,6 @@ pcg32_fast :: () -> u32 {
 #scope_file
 
 mcg_state : u64 = 0xcafef00dd15ea5e5;
-pcg_fast_multiplier : u64 : 6364136223846793005;
 
 state : u64 = 0x4d595df4d0f33173;
 multiplier : u64 : 6364136223846793005;
