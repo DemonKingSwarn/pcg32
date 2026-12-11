@@ -10,11 +10,11 @@ pcg32_fast_init :: (seed: u64) {
 
 pcg32 :: () -> u32 {
 	x := state;
-	count := (x >> 59);
+	count := cast(u32)(x >> 59);
 
 	state = x * multiplier + increment;
 	x ^= x >> 18;
-	return rotr32(cast,trunc(u32)(x >> 27), cast(u32)count);
+	return rotr32(cast,trunc(u32)(x >> 27), count);
 }
 
 pcg32_fast :: () -> u32 {
@@ -35,7 +35,5 @@ multiplier : u64 : 6364136223846793005;
 increment : u64 : 1442695040888963407;
 
 rotr32 :: (x: u32, r: u32) -> u32 {
-	return (x >> r) | (x << ((-(cast(s32)r)) & 31));
+    return (x >> r) | (x << ((32 - r) & 31));
 }
-
-#import "Basic";
